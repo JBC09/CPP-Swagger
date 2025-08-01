@@ -1,0 +1,540 @@
+<style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  padding: 30px;
+  color: #0f172a;
+  line-height: 1.6;
+}
+/* 전체 컨테이너 */
+.swagger-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 30px 40px 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* 헤더 타이틀 */
+.swagger-header {
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 15px;
+  margin-top: 18px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.swagger-header::after {
+  content: '';
+  display: inline-block;
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 1px;
+  transition: 0.35s;
+}
+.swagger-header:hover::after {
+  width: 233px;
+}.swagger-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+.swagger-info {
+  font-size: 16px;
+  color: #64748b;
+  font-weight: 400;
+}
+/* API 리스트 섹션 */
+.swagger-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.swagger-list-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+  margin-bottom: 8px;
+}
+.swagger-list-item:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+/* 각 엔드포인트 헤더 */
+.swagger-endpoint-header {
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+.swagger-endpoint-status-span {
+  padding: 6px 13px;
+  margin-left: 12px;
+  font-weight: 500;
+  background-color: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.swagger-endpoint-status-span.status2 {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+
+.swagger-endpoint-status-span.status3 {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.swagger-endpoint-status-span.status4 {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.swagger-endpoint-status-span.status5 {
+  background-color: #f59e0b;
+  color: #000000;
+}
+.swagger-method {
+  font-weight: 600;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-right: 16px;
+  text-transform: uppercase;
+  min-width: 70px;
+  text-align: center;
+  user-select: none;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.method-get { 
+  background: linear-gradient(135deg, #00d2b4 0%, #00b8a9 100%);
+  border: 1px solid #00a895;
+}
+.method-post { 
+  background: linear-gradient(135deg, #6e8efb 0%, #4a6cf7 100%);
+  border: 1px solid #3a5ce4;
+}
+.method-put { 
+  background: linear-gradient(135deg, #ffb347 0%, #ff9a3f 100%);
+  border: 1px solid #ff8c33;
+}
+.method-delete { 
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  border: 1px solid #ff3d3d;
+}
+.method-get { 
+  background: linear-gradient(135deg, #61affe 0%, #4a8bfc 100%);
+  border: 1px solid #3a7bd5;
+}
+.method-post { 
+  background: linear-gradient(135deg, #49cc90 0%, #2fbf78 100%);
+  border: 1px solid #1e9f63;
+}
+.method-put { 
+  background: linear-gradient(135deg, #fca130 0%, #fb8c00 100%);
+  border: 1px solid #e57f00;
+}
+.method-delete { 
+  background: linear-gradient(135deg, #f93e3e 0%, #e53935 100%);
+  border: 1px solid #d32f2f;
+}
+.swagger-path {
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  user-select: text;
+  margin-right: 15px;
+}
+.swagger-description {
+  color: #6b7280;
+  font-size: 14px;
+  margin-left: auto;
+  font-weight: 400;
+}
+/* 엔드포인트 상세 컨텐츠 */
+.swagger-endpoint-content {
+  padding: 0;
+  font-size: 14px;
+  color: #374151;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  border-top: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(to bottom, #fafbfc, #ffffff);
+}
+.swagger-endpoint-content pre {
+  width: 100%;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #e2e8f0;
+  padding: 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: 14px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  margin: 16px 0;
+}
+.swagger-endpoint-content pre:focus {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 0 3px rgba(99, 102, 241, 0.1);
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+}
+input[type='checkbox'] {
+  display: none;
+}
+input[type='checkbox']:checked + .swagger-list-item .swagger-endpoint-content {
+  border-top: 1px solid #e2e8f0;
+  max-height: 2000px;
+  opacity: 1;
+  padding: 24px;
+}
+/* 섹션 헤더 */
+.section-header {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 20px 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f3f4f6;
+}
+/* 요청, 응답 박스 스타일 */
+.swagger-request, .swagger-response {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: auto;
+  margin: 12px 0;
+  white-space: pre-wrap;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.swagger-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  border: none;
+  color: white;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.swagger-button:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.15);
+}
+@media (max-width: 768px) {
+  .swagger-container {
+    margin: 10px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .swagger-title {
+    font-size: 2rem;
+  }
+  
+  .swagger-endpoint-header {
+    padding: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .swagger-method {
+    margin-bottom: 8px;
+  }
+}
+/* 다크모드 지원 */
+@media (prefers-color-scheme: dark) {
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #e2e8f0;
+  }
+  
+  .swagger-container {
+    background: rgba(30, 41, 59, 0.95);
+    border-color: rgba(71, 85, 105, 0.3);
+  }
+  
+  .swagger-list-item {
+    background: #1e293b;
+    border-color: #334155;
+  }
+}
+</style><div class="swagger-container"> 
+<h1 class='swagger-header'>DeckBuilder Api Documentation</h1>
+<h1 class='swagger-header'>User</h1>
+<input type='checkbox' id=method-post/v1/users1>
+
+<div class="swagger-list-item method-post">
+<label for=method-post/v1/users1><div class="swagger-endpoint-header">
+<span class="swagger-method method-post">POST</span>
+<span class="swagger-path">/v1/users1</span>
+<span class="swagger-path">유저 등록 API</span>
+</div></label>
+<div class="swagger-endpoint-content">
+<h3>Description</h3><br>
+<div class="swagger-endpoint-description">신규 유저를 등록합니다. 이름, 학년, 평점, 수강 과목 정보를 포함합니다.</div>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Request <br>Example Value [application/json]</h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 4.2,
+    "grade": 2,
+    "name": "Kim Minji",
+    "subjects": [
+        "Data Structures",
+        "Operating Systems"
+    ]
+}</pre></code>
+</div>
+<button onclick='console.log( {
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 4.2,
+    "grade": 2,
+    "name": "Kim Minji",
+    "subjects": [
+        "Data Structures",
+        "Operating Systems"
+    ]
+} )' class='swagger-button'>Try It</button>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Response <br>Example Value<span class='swagger-endpoint-status-span status2'>Status Code : 200</span></h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 4.2,
+    "grade": 2,
+    "name": "Kim Minji",
+    "subjects": [
+        "Data Structures",
+        "Operating Systems"
+    ]
+}</pre></code>
+</div>
+</div>
+</div>
+<input type='checkbox' id=method-put/v1/users1>
+
+<div class="swagger-list-item method-put">
+<label for=method-put/v1/users1><div class="swagger-endpoint-header">
+<span class="swagger-method method-put">PUT</span>
+<span class="swagger-path">/v1/users1</span>
+<span class="swagger-path">유저 정보 수정 API</span>
+</div></label>
+<div class="swagger-endpoint-content">
+<h3>Description</h3><br>
+<div class="swagger-endpoint-description">기존 유저의 정보를 수정합니다.</div>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Request <br>Example Value [application/json]</h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.8,
+    "grade": 3,
+    "name": "Park Jisoo",
+    "subjects": [
+        "Computer Networks",
+        "Algorithms"
+    ]
+}</pre></code>
+</div>
+<button onclick='console.log( {
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.8,
+    "grade": 3,
+    "name": "Park Jisoo",
+    "subjects": [
+        "Computer Networks",
+        "Algorithms"
+    ]
+} )' class='swagger-button'>Try It</button>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Response <br>Example Value<span class='swagger-endpoint-status-span status2'>Status Code : 200</span></h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.8,
+    "grade": 3,
+    "name": "Park Jisoo",
+    "subjects": [
+        "Computer Networks",
+        "Algorithms"
+    ]
+}</pre></code>
+</div>
+</div>
+</div>
+<h1 class='swagger-header'>Cash</h1>
+<input type='checkbox' id=method-delete/v1/user12s1>
+
+<div class="swagger-list-item method-delete">
+<label for=method-delete/v1/user12s1><div class="swagger-endpoint-header">
+<span class="swagger-method method-delete">DELETE</span>
+<span class="swagger-path">/v1/user12s1</span>
+<span class="swagger-path">유저 삭제 API</span>
+</div></label>
+<div class="swagger-endpoint-content">
+<h3>Description</h3><br>
+<div class="swagger-endpoint-description">지정한 유저를 삭제합니다. 유저 ID 필요.</div>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Request <br>Example Value [application/json]</h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.0,
+    "grade": 1,
+    "name": "Lee Hojun",
+    "subjects": [
+        "Intro to CS"
+    ]
+}</pre></code>
+</div>
+<button onclick='console.log( {
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.0,
+    "grade": 1,
+    "name": "Lee Hojun",
+    "subjects": [
+        "Intro to CS"
+    ]
+} )' class='swagger-button'>Try It</button>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Response <br>Example Value<span class='swagger-endpoint-status-span status2'>Status Code : 204</span></h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 3.0,
+    "grade": 1,
+    "name": "Lee Hojun",
+    "subjects": [
+        "Intro to CS"
+    ]
+}</pre></code>
+</div>
+</div>
+</div>
+<input type='checkbox' id=method-get/v1/user12s1>
+
+<div class="swagger-list-item method-get">
+<label for=method-get/v1/user12s1><div class="swagger-endpoint-header">
+<span class="swagger-method method-get">GET</span>
+<span class="swagger-path">/v1/user12s1</span>
+<span class="swagger-path">유저 목록 조회 API</span>
+</div></label>
+<div class="swagger-endpoint-content">
+<h3>Description</h3><br>
+<div class="swagger-endpoint-description">등록된 모든 유저 목록을 조회합니다.</div>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Request <br>Example Value [application/json]</h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 0.0,
+    "grade": 0,
+    "name": "Request body 없음",
+    "subjects": []
+}</pre></code>
+</div>
+<button onclick='console.log( {
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 0.0,
+    "grade": 0,
+    "name": "Request body 없음",
+    "subjects": []
+} )' class='swagger-button'>Try It</button>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Response <br>Example Value<span class='swagger-endpoint-status-span status2'>Status Code : 200</span></h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 4.5,
+    "grade": 4,
+    "name": "Choi Seunghyun",
+    "subjects": [
+        "AI",
+        "ML",
+        "Deep Learning"
+    ]
+}</pre></code>
+</div>
+</div>
+<div class="swagger-endpoint-content">
+<h3>Response <br>Example Value<span class='swagger-endpoint-status-span status4'>Status Code : 404</span></h3>
+    <div class="swagger-endpoint-json"><pre><code>
+{
+    "ab": {
+        "name": "ab"
+    },
+    "gpa": 0.0,
+    "grade": 0,
+    "name": "Not Found",
+    "subjects": []
+}</pre></code>
+</div>
+</div>
+</div></div>
